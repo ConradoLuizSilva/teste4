@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Templo Esquecido (HTML Puro)</title>
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background-color: #211c16;
+            color: #d8c39e;
+            margin: 0;
+            padding: 30px;
+            line-height: 1.7;
+        }
+
+        .scene {
+            border: 3px solid #6b4d3c;
+            padding: 25px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            background-color: #3b322a;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            color: #ffcc66;
+            text-align: center;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        h2 {
+            border-bottom: 1px solid #6b4d3c;
+            padding-bottom: 10px;
+            color: #a3957b;
+        }
+
+        a {
+            display: block;
+            background-color: #5d4d38;
+            color: #ffffff;
+            padding: 12px 20px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 5px;
+            border: 1px solid #8c775e;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        a:hover {
+            background-color: #7b6851;
+            transform: translateY(-2px);
+        }
+
+        .fail {
+            color: #cc3333;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .victory {
+            color: #4CAF50;
+            font-weight: bold;
+            font-size: 1.5em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🗝️ O Mistério do Templo Esquecido 🗝️</h1>
+
+    <div id="entrada" class="scene">
+        <h2>O Salão Silencioso</h2>
+        <p>Você está na entrada de um templo de pedra, o ar está denso e o cheiro é de poeira e musgo. O salão principal
+            tem uma estátua de um antigo deus de olhos vazios e duas passagens laterais: uma escura à **esquerda** e uma
+            iluminada por uma tocha moribunda à **direita**.</p>
+
+        <p>Qual caminho você escolhe?</p>
+
+        <a href="#corredor-escuro">Ir para a passagem escura à esquerda.</a>
+        <a href="#sala-tocha">Ir para a passagem da tocha à direita.</a>
+    </div>
+
+    <div id="corredor-escuro" class="scene">
+        <h2>O Som do Vazio</h2>
+        <p>A passagem escura força você a tatear na escuridão. Após alguns passos, o chão sob seu pé cede. Você tenta se
+            agarrar, mas é tarde demais.</p>
+
+        <p class="fail">Fim de Jogo: Você caiu em um poço profundo e escuro. Fim da jornada.</p>
+
+        <a href="#entrada">Recomeçar.</a>
+    </div>
+
+    <div id="sala-tocha" class="scene">
+        <h2>A Sala das Quatro Pedras</h2>
+        <p>A tocha moribunda ilumina uma sala com um pedestal central. Em volta dele, há quatro pedras de cores
+            diferentes: **Azul**, **Vermelha**, **Verde** e **Amarela**. Uma inscrição na parede diz: "A vida primeiro,
+            a morte por último, a cor da água antes de tudo."</p>
+
+        <p>Qual pedra você toca primeiro para tentar abrir a porta trancada?</p>
+
+        <a href="#azul">Tocar a pedra Azul (Cor da água).</a>
+        <a href="#vermelha">Tocar a pedra Vermelha (Cor do fogo/morte).</a>
+        <a href="#verde-incorreto">Tocar a pedra Verde (Cor da vida).</a>
+    </div>
+
+    <div id="azul" class="scene">
+        <h2>O Segredo Revelado</h2>
+        <p>Você tocou a pedra Azul. Ela afunda. A inscrição fazia sentido: "Cor da água antes de tudo" (Azul). A porta
+            de pedra se abre, revelando uma pequena câmara do tesouro.</p>
+
+        <p class="victory">Você encontrou a Câmara Secreta!</p>
+
+        <a href="#tesouro">Pegar o tesouro.</a>
+    </div>
+
+    <div id="verde-incorreto" class="scene">
+        <h2>O Erro</h2>
+        <p>Você toca a pedra Verde. Um som alto ecoa. A porta do templo por onde você entrou se fecha de repente. O ar
+            na sala começa a rarear.</p>
+
+        <p class="fail">Fim de Jogo: Você ativou uma armadilha de selamento. Você está preso.</p>
+
+        <a href="#entrada">Recomeçar.</a>
+    </div>
+
+    <div id="vermelha" class="scene">
+        <h2>A Punição</h2>
+        <p>Você tocou a pedra Vermelha. A estátua do
